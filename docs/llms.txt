@@ -4,7 +4,7 @@
 
 Package: `{{project.name}}`
 Version: `{{project.version}}`
-Documentation: https://router.beforesemicolon.com/documentation/
+Documentation: [Router documentation](https://router.beforesemicolon.com/documentation/)
 Complete context: https://router.beforesemicolon.com/llms-full.txt
 Versioned API records: https://cdn.jsdelivr.net/npm/@beforesemicolon/router@{{project.version}}/ai/index.json
 Package agent skill: https://cdn.jsdelivr.net/npm/@beforesemicolon/router@{{project.version}}/skills/beforesemicolon-router/SKILL.md
@@ -230,13 +230,13 @@ For CDN use, load scripts in this order: Web Component, Router, Intl. Router and
 
 ## Canonical pages
 
-- https://router.beforesemicolon.com/documentation/get-started
-- https://router.beforesemicolon.com/documentation/ai
-- https://router.beforesemicolon.com/documentation/guide-best-practices
-- https://router.beforesemicolon.com/documentation/routing-apis/navigation
-- https://router.beforesemicolon.com/documentation/routing-apis/registration
-- https://router.beforesemicolon.com/documentation/routing-apis/params-queries
-- https://router.beforesemicolon.com/documentation/advanced-features/route-guards
-- https://router.beforesemicolon.com/documentation/advanced-features/module-registry
-- https://router.beforesemicolon.com/documentation/web-components/page-route
-- https://router.beforesemicolon.com/documentation/web-components/page-link
+- [Get started](https://router.beforesemicolon.com/documentation/get-started)
+- [AI reference](https://router.beforesemicolon.com/documentation/ai)
+- [Best practices](https://router.beforesemicolon.com/documentation/guide-best-practices)
+- [Navigation](https://router.beforesemicolon.com/documentation/routing-apis/navigation)
+- [Route registration](https://router.beforesemicolon.com/documentation/routing-apis/registration)
+- [Parameters and queries](https://router.beforesemicolon.com/documentation/routing-apis/params-queries)
+- [Route guards](https://router.beforesemicolon.com/documentation/advanced-features/route-guards)
+- [Module registry](https://router.beforesemicolon.com/documentation/advanced-features/module-registry)
+- [Page route](https://router.beforesemicolon.com/documentation/web-components/page-route)
+- [Page link](https://router.beforesemicolon.com/documentation/web-components/page-link)
