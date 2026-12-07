@@ -80,17 +80,17 @@
     "overrides": {
         "html-minifier": "npm:@keep-lts/html-minifier@4.0.1",
         "test-exclude": {
-            "glob": "15.0.0",
+            "glob": "15.0.2",
             "minimatch": "11.0.10"
         },
         "@jest/reporters": {
-            "glob": "15.0.0"
+            "glob": "15.0.2"
         },
         "jest-config": {
-            "glob": "15.0.0"
+            "glob": "15.0.2"
         },
         "jest-runtime": {
-            "glob": "15.0.0"
+            "glob": "15.0.2"
         },
         "glob": {
             "minimatch": "11.0.10"
