@@ -378,6 +378,38 @@ updateSearchQuery({ tab: 'settings', filter: 'active' })
 
 ## Advanced Features
 
+### Browser path aliases
+
+History routing can render a different browser pathname without changing the
+registered routes. Configure the mapping before rendering route elements. Use
+stable paths for route patterns, guards, and application navigation. Translate
+only known route segments; do not change record IDs or unknown paths.
+
+```ts
+import { refreshBrowserPath, setRoutePathMapping } from '@beforesemicolon/router'
+
+let usePortuguese = true
+
+setRoutePathMapping({
+    toRoutePath: (pathname) =>
+        pathname.replace(/^\/projetos(?=\/|$)/, '/projects'),
+    toBrowserPath: (pathname) =>
+        usePortuguese
+            ? pathname.replace(/^\/projects(?=\/|$)/, '/projetos')
+            : pathname,
+})
+
+// When the display preference changes, replace the current address in place.
+usePortuguese = false
+refreshBrowserPath()
+```
+
+Both `/projects/123` and `/projetos/123` match the same route.
+Search parameters, fragments, and browser history state stay unchanged during a
+path refresh. Your server must serve the app for both URLs. The mapping does not
+apply to hash routing. For reactive link text and hrefs, read your application’s
+reactive preference within `toBrowserPath`.
+
 ### Hash Routing
 
 The router supports both history API and hash-based routing:

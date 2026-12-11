@@ -1,6 +1,7 @@
 import { cleanPathnameOptionalEnding } from './clean-pathname-optional-ending'
-import { getHashPathname, getHashSearch } from './hash-routing'
-import { getRoutingMode } from '../pages'
+import { getHashSearch } from './hash-routing'
+import { getCurrentPathname, getRoutingMode } from '../pages'
+import { toRoutePath } from '../route-paths'
 
 export const isOnPage = (path: string, exact = true) => {
     if (!path.trim().length) {
@@ -10,16 +11,15 @@ export const isOnPage = (path: string, exact = true) => {
     const routingMode = getRoutingMode()
 
     // Get current pathname and search based on routing mode
-    const currentPathname =
-        routingMode === 'hash'
-            ? getHashPathname()
-            : cleanPathnameOptionalEnding(location.pathname)
+    const currentPathname = getCurrentPathname()
     const currentSearch =
         routingMode === 'hash' ? getHashSearch() : location.search
 
     // Parse target path
     const url = new URL(path.trim(), location.origin)
-    const targetPathname = cleanPathnameOptionalEnding(url.pathname)
+    const targetPathname = cleanPathnameOptionalEnding(
+        routingMode === 'history' ? toRoutePath(url.pathname) : url.pathname
+    )
 
     const matchesPath = exact
         ? currentPathname === targetPathname

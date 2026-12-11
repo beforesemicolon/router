@@ -1,3 +1,4 @@
+import { toBrowserPath, toRoutePath } from './route-paths'
 import {
     KnownRoute,
     PageListener,
@@ -61,11 +62,11 @@ const getCurrentLocationSnapshot = () => ({
 /**
  * Get current pathname based on routing mode
  */
-const getCurrentPathname = (): string => {
+export const getCurrentPathname = (): string => {
     if (routingMode === 'hash') {
         return getHashPathname()
     }
-    return cleanPathnameOptionalEnding(location.pathname)
+    return cleanPathnameOptionalEnding(toRoutePath(location.pathname))
 }
 
 /**
@@ -522,7 +523,9 @@ export const goToPage = async (
 
     // Check guards before navigation
     const query = getSearchParams()
-    const guardResult = await checkGuards(pathname, query, state)
+    const routePath =
+        routingMode === 'history' ? toRoutePath(pathname) : pathname
+    const guardResult = await checkGuards(routePath, query, state)
 
     if (!guardResult.allowed) {
         if (guardResult.redirect) {
@@ -536,7 +539,7 @@ export const goToPage = async (
     if (routingMode === 'hash') {
         window.history.pushState(state, title, pathnameToHash(pathname))
     } else {
-        window.history.pushState(state, title, pathname)
+        window.history.pushState(state, title, toBrowserPath(routePath))
     }
 
     if (title !== document.title) {
@@ -558,7 +561,9 @@ export const replacePage = async (
 
     // Check guards before navigation
     const query = getSearchParams()
-    const guardResult = await checkGuards(pathname, query, state)
+    const routePath =
+        routingMode === 'history' ? toRoutePath(pathname) : pathname
+    const guardResult = await checkGuards(routePath, query, state)
 
     if (!guardResult.allowed) {
         if (guardResult.redirect) {
@@ -572,7 +577,7 @@ export const replacePage = async (
     if (routingMode === 'hash') {
         window.history.replaceState(state, title, pathnameToHash(pathname))
     } else {
-        window.history.replaceState(state, title, pathname)
+        window.history.replaceState(state, title, toBrowserPath(routePath))
     }
 
     if (title !== document.title) {
@@ -580,6 +585,17 @@ export const replacePage = async (
     }
 
     broadcast()
+}
+
+/**
+ * Rewrite only the address of the current history entry. Use this after
+ * switching display language; routes, subscriptions and mounted views stay put.
+ */
+export const refreshBrowserPath = (): void => {
+    if (routingMode !== 'history') return
+    const current = location.pathname + location.search + location.hash
+    const next = toBrowserPath(toRoutePath(current))
+    if (next !== current) history.replaceState(history.state, '', next)
 }
 
 export const previousPage = () => {
@@ -605,7 +621,11 @@ export const updateSearchQuery = (query: Record<string, unknown> | null) => {
                 pathnameToHash(pathname)
             )
         } else {
-            window.history.replaceState(history.state, document.title, pathname)
+            window.history.replaceState(
+                history.state,
+                document.title,
+                toBrowserPath(pathname + location.hash)
+            )
         }
     } else {
         const searchParams = new URLSearchParams(
@@ -631,7 +651,11 @@ export const updateSearchQuery = (query: Record<string, unknown> | null) => {
                 pathnameToHash(fullPath)
             )
         } else {
-            window.history.replaceState(history.state, document.title, fullPath)
+            window.history.replaceState(
+                history.state,
+                document.title,
+                toBrowserPath(fullPath + location.hash)
+            )
         }
     }
 
@@ -668,15 +692,18 @@ export const registerRoute = (
  * Get route metadata
  */
 export const getRouteMeta = (pathname: string): RouteMeta | undefined => {
-    return routeMetadata.get(pathname)
+    return routeMetadata.get(
+        routingMode === 'history' ? toRoutePath(pathname) : pathname
+    )
 }
 
-export const isRegisteredRoute = (pathname: string) =>
-    Array.from(knownRoutes.values()).some((p) => {
-        return Boolean(
-            getPathMatchParams(pathname, pathStringToPattern(p.pathname))
-        )
-    })
+export const isRegisteredRoute = (pathname: string) => {
+    const routePath =
+        routingMode === 'history' ? toRoutePath(pathname) : pathname
+    return Array.from(knownRoutes.values()).some((p) =>
+        Boolean(getPathMatchParams(routePath, pathStringToPattern(p.pathname)))
+    )
+}
 
 export const getPageParams = <T extends Record<string, string>>(): T => {
     const currentPathname = getCurrentPathname()

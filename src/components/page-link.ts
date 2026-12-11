@@ -1,4 +1,6 @@
+import { toBrowserPath, toRoutePath } from '../route-paths'
 import {
+    getCurrentPathname,
     getRoutingMode,
     goToPage,
     isRegisteredRoute,
@@ -52,7 +54,7 @@ export default ({ html, WebComponent }: any) => {
                             ? hash.substring(1).split('?')[0]
                             : '/'
                 } else {
-                    path = cleanPathnameOptionalEnding(location.pathname)
+                    path = getCurrentPathname()
                 }
             } else if (path.startsWith('$')) {
                 path = cleanPathnameOptionalEnding(
@@ -70,7 +72,7 @@ export default ({ html, WebComponent }: any) => {
                     )
                 } else {
                     path = cleanPathnameOptionalEnding(
-                        path.replace(/^~/, location.pathname)
+                        path.replace(/^~/, getCurrentPathname())
                     )
                 }
             }
@@ -100,7 +102,9 @@ export default ({ html, WebComponent }: any) => {
             }
 
             const fullPath =
-                url.pathname +
+                (routingMode === 'history'
+                    ? toRoutePath(url.pathname)
+                    : url.pathname) +
                 (url.search ? `?${url.searchParams.toString()}` : '')
 
             // Return hash format if in hash mode
@@ -156,7 +160,7 @@ export default ({ html, WebComponent }: any) => {
                     ? fullPath
                     : fullPath.startsWith('#')
                       ? fullPath.substring(1)
-                      : fullPath
+                      : toBrowserPath(fullPath)
             }
 
             return html`

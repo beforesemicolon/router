@@ -162,7 +162,7 @@ export const records = [
             'url',
         ],
         doc: 'documentation/routing-apis/navigation',
-        typeNames: ['RoutingMode'],
+        typeNames: ['RoutingMode', 'RoutePathMapping'],
         ...code(
             [
                 'goToPage',
@@ -171,6 +171,11 @@ export const records = [
                 'nextPage',
                 'setRoutingMode',
                 'getRoutingMode',
+                'getCurrentPathname',
+                'setRoutePathMapping',
+                'toRoutePath',
+                'toBrowserPath',
+                'refreshBrowserPath',
             ],
             `setRoutingMode('hash')\nawait goToPage('/about', { from: 'home' }, 'About')`,
             `BFS.ROUTER.setRoutingMode('hash')\nawait BFS.ROUTER.goToPage('/about')`

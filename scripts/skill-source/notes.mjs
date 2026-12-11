@@ -129,6 +129,26 @@ export const descriptions = {
             'Read the selected mode. The initial mode is history.',
             'console.log(getRoutingMode())'
         ),
+        getCurrentPathname: n(
+            'Read the current normalized application pathname (without query or fragment). History routing maps browser aliases before returning.',
+            'const path = getCurrentPathname()'
+        ),
+        setRoutePathMapping: n(
+            'Configure before mounting in history mode. Map stable application paths to display paths without modifying dynamic identifiers.',
+            'setRoutePathMapping({ toRoutePath: parseAlias, toBrowserPath: formatAlias })'
+        ),
+        toRoutePath: n(
+            'Convert an origin-relative browser path to a stable route, preserving search and fragment.',
+            "const route = toRoutePath('/projetos/123')"
+        ),
+        toBrowserPath: n(
+            'Convert an origin-relative application route to its browser display path, preserving search and fragment.',
+            "const href = toBrowserPath('/projects/123')"
+        ),
+        refreshBrowserPath: n(
+            'Rewrite the current history URL in place without remounting or notifying route subscribers.',
+            'refreshBrowserPath()'
+        ),
         getPageParams: n(
             'Read parameters from the first registered route matching the current normalized pathname. An unmatched route returns an empty object.',
             'const { id } = getPageParams()'
