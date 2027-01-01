@@ -81,7 +81,7 @@
         "html-minifier": "npm:@keep-lts/html-minifier@4.0.1",
         "test-exclude": {
             "glob": "15.0.20",
-            "minimatch": "11.0.25"
+            "minimatch": "11.0.33"
         },
         "@jest/reporters": {
             "glob": "15.0.20"
@@ -93,10 +93,10 @@
             "glob": "15.0.20"
         },
         "glob": {
-            "minimatch": "11.0.31"
+            "minimatch": "11.0.33"
         },
         "nodemon": {
-            "minimatch": "11.0.31"
+            "minimatch": "11.0.33"
         }
     }
 }
